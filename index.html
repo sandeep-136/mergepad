@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mergepad — two editors, one text</title>
+<meta name="description" content="A text CRDT in the browser: two replicas of the same document merge character by character, with no server and no locking, and converge whatever order the operations arrive in.">
+<link rel="stylesheet" href="style.css?v=20261231">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Two replicas · no server · no locking</p>
+    <h1>Mergepad</h1>
+    <p class="lede">Type in either pane. Each pane is its own replica with its own clock and its own operation log; the two merge character by character. Nothing is sent anywhere, nothing is locked, and the text converges whatever order the operations arrive in.</p>
+    <p class="headline" id="headline">Loading…</p>
+    <p class="source">Text CRDT (replicated growable array) with tombstones, in plain JavaScript · 16 tests on convergence, idempotence and out-of-order delivery</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panes">
+    <div class="pane">
+      <div class="pane-head">
+        <span class="site site-a">Replica A</span>
+        <span class="pane-stats" id="stats-a"></span>
+      </div>
+      <textarea id="editor-a" spellcheck="false" placeholder="Type here…"></textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-head">
+        <span class="site site-b">Replica B</span>
+        <span class="pane-stats" id="stats-b"></span>
+      </div>
+      <textarea id="editor-b" spellcheck="false" placeholder="…and here, at the same time"></textarea>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button type="button" id="sync" class="primary">Sync now</button>
+    <button type="button" id="reset">Reset</button>
+    <span class="hint" id="sync-hint">Operations are exchanged automatically a moment after you stop typing.</span>
+  </div>
+  <p class="converged" id="converged"></p>
+
+  <section>
+    <h2>What just happened</h2>
+    <p class="hint">The last operations either replica produced, newest last. Each character carries the id of the character it was inserted after, and a lamport timestamp, which is the whole reason two replicas can merge without asking each other.</p>
+    <ol class="ops" id="ops"></ol>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ul class="list">
+      <li><b>Every character has an identity.</b> An insertion is not "put an l at index 2", it is "put this l after that e". Positions are relative to a character that already exists, so an edit made elsewhere does not move it.</li>
+      <li><b>Two insertions in the same place</b> are ordered by the pair (lamport timestamp, replica id). Both replicas compute that pair the same way, so both put them in the same order without coordinating.</li>
+      <li><b>Deletes are tombstones.</b> The character stays in the structure marked dead, because an insertion made after it still needs something to attach to. The stats above show how many tombstones each replica is carrying.</li>
+      <li><b>Operations can arrive in any order.</b> One that arrives before the character it attaches to waits in a pending list and lands when the anchor turns up. Applying the same operation twice changes nothing.</li>
+      <li><b>Typing is turned into operations by a diff.</b> On every keystroke the page compares the textarea with the replica's text, finds the changed span, and emits the smallest set of inserts and deletes that explains it.</li>
+    </ul>
+    <h2>What it does not do</h2>
+    <ul class="list">
+      <li>There is no network. Two tabs of this page on the same device also merge, through a broadcast channel, but a second device would need a transport this page does not have.</li>
+      <li>No accounts, no presence, no cursors, no undo across replicas. Those are the parts a real editor adds on top of the structure, not the structure itself.</li>
+      <li>The structure keeps every character ever typed until a compaction pass, which this page does not run. The tombstone count is the price of that, shown rather than hidden.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>A project by Sandeep Sagar</p>
+    <p class="hint">Mergepad · a replicated growable array with tombstones, in the browser</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js?v=20261231"></script>
+</body>
+</html>

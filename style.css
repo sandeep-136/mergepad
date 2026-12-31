@@ -1,0 +1,111 @@
+:root {
+  --bg: #0c0f14;
+  --panel: #151a22;
+  --panel-2: #1c232d;
+  --line: #2a323d;
+  --text: #e9eef4;
+  --muted: #8f9aa8;
+  --a: #8fd7a8;
+  --b: #8fb8ff;
+  --accent: #c9a7ff;
+  --ok: #8fd7a8;
+  --waiting: #f0b072;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+.top { padding: 26px 0 18px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #141a24 0%, var(--bg) 100%); }
+.kicker { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.05; letter-spacing: -0.02em; }
+.lede { margin: 0 0 14px; font-size: 15px; color: #bcc6d2; }
+.headline { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--accent); }
+.source { margin: 0; font-size: 12px; color: var(--muted); }
+
+main { padding: 16px 0 40px; }
+h2 { margin: 26px 0 8px; font-size: 18px; }
+p { margin: 0 0 12px; }
+.hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+
+.panes { display: grid; gap: 10px; }
+.pane { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+.pane-head { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.site { font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; }
+.site-a { color: var(--a); }
+.site-b { color: var(--b); }
+.pane-stats { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 190px;
+  padding: 12px 13px;
+  border: 0;
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--text);
+  font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+textarea:focus { outline: 2px solid rgba(201, 167, 255, 0.4); outline-offset: -2px; }
+
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0 8px; }
+.actions button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.actions button.primary { background: var(--accent); border-color: var(--accent); color: #1c1030; font-weight: 650; }
+.actions button:active { transform: translateY(1px); }
+
+.converged { margin: 0 0 14px; font-size: 13px; }
+.converged.ok { color: var(--ok); }
+.converged.waiting { color: var(--waiting); }
+
+ol.ops { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 5px; }
+.op {
+  display: grid;
+  grid-template-columns: 20px 58px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.op-site { color: var(--muted); }
+.op-kind { color: var(--accent); }
+.op-insert .op-kind { color: var(--ok); }
+.op-delete .op-kind { color: var(--waiting); }
+.op-what { color: #cfd8e3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.op-ts { color: var(--muted); }
+.op-empty { color: var(--muted); font-size: 13px; }
+
+.list { margin: 0 0 12px; padding-left: 18px; color: #c3cdd9; font-size: 14px; }
+.list li { margin-bottom: 8px; }
+
+.foot { border-top: 1px solid var(--line); padding: 18px 0 30px; color: var(--muted); font-size: 13px; }
+.foot p { margin: 0 0 4px; }
+.foot p:first-child { color: var(--text); font-size: 14px; }
+
+@media (min-width: 720px) {
+  h1 { font-size: 42px; }
+  .panes { grid-template-columns: 1fr 1fr; }
+  textarea { min-height: 240px; }
+}
